@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarga Dwara - Priti & Rohan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --gold: #ffd700;
+            --diamond: #e0f7fa;
+            --royal-red: #8b0000;
+            --royal-blue: #1a237e;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: white;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0; left: 0;
+        }
+        .active { display: block; animation: fadeIn 1s ease-in; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- GATE THEME (Page 1 & 3) --- */
+        .gate-scene {
+            position: relative; width: 100%; height: 100%;
+            display: flex; background: radial-gradient(circle, #1a0f00, #000);
+            overflow: hidden;
+        }
+        .door {
+            position: absolute; top: 0; width: 50%; height: 100%;
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fcf6ba, #aa771c);
+            border: 4px solid var(--gold);
+            transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10; display: flex; justify-content: center; align-items: center;
+        }
+        .door-left { left: 0; border-right: 2px solid #554400; }
+        .door-right { right: 0; border-left: 2px solid #554400; }
+        
+        .gate-open .door-left { transform: translateX(-100%); }
+        .gate-open .door-right { transform: translateX(100%); }
+
+        .diamond {
+            width: 15px; height: 15px; background: var(--diamond);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            box-shadow: 0 0 10px #fff; opacity: 0.8; position: absolute;
+        }
+
+        .poster-container {
+            z-index: 15; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); text-align: center; width: 85%; max-width: 400px;
+        }
+        .poster {
+            background: rgba(255, 255, 255, 0.95); padding: 20px;
+            border-radius: 15px; border: 5px double var(--gold);
+            color: #333; margin-bottom: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .gate-btn {
+            background: var(--royal-red); color: white; padding: 15px 30px;
+            border: none; border-radius: 50px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 15px var(--gold); font-family: 'Cinzel', serif;
+        }
+
+        /* --- PAGE 2 & 4: TRANSPARENT THEMES --- */
+        .bg-page {
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+
+        .transparent-overlay {
+            width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.4); /* Ensures content is readable */
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; box-sizing: border-box; text-align: center; background-size: contain;
+        }
+
+        /* Glassmorphism Fix */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(15px); /* Safari support */
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px; width: 90%;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .shiva-btn {
+            padding: 12px 25px; border-radius: 25px; border: 1px solid var(--gold);
+            background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; margin: 10px;
+            transition: 0.3s;
+        }
+        .shiva-btn:hover { background: var(--gold); color: black; }
+
+        .tagline { position: absolute; bottom: 30px; font-size: 1.8rem; color: #00f3ff; text-shadow: 0 0 10px #00f3ff; font-family: 'Cinzel', serif; }
+
+        .hidden { display: none; }
+        a.next-link { color: var(--gold); font-weight: bold; text-decoration: underline; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <section id="page1" class="page active">
+        <div class="gate-scene" id="gate1">
+            <div class="door door-left">
+                <div class="diamond" style="top:20%; left:30%;"></div>
+                <div style="position:absolute; top:40%; left:20%; font-size:2rem;">🌸</div>
+                <div style="position:absolute; bottom:20%; left:40%; color:white;">⭐</div>
+            </div>
+            <div class="door door-right">
+                <div class="diamond" style="top:20%; right:30%;"></div>
+                <div style="position:absolute; top:40%; right:20%; font-size:2rem;">🌸</div>
+                <div style="position:absolute; bottom:20%; right:40%; color:white;">⭐</div>
+            </div>
+            <div class="poster-container">
+                <h1 style="font-family:'Cinzel'; color:black; text-shadow: 2px 2px 10px #000;">DOOR OF FEELINGS</h1>
+                <div class="poster">
+                    <p>priti mu eta bahut love au care saha baneichi kebala tama pai , nija name au DOB diya au door ta kholo</p>
+                </div>
+                <button class="gate-btn" onclick="checkAuth1()">CLICK TO OPEN THE GATE</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page2" class="page bg-page" style="background: url('shiva.jpg') no-repeat center center fixed; background-size: cover;">
+        <div class="transparent-overlay">
+            <div id="shiva-content" style="max-width: 700px;">
+                <div id="step1">
+                    <button class="shiva-btn" onclick="shivaNext(1)">ask blessings to lord shiva</button>
+                </div>
+                <div id="step2" class="hidden">
+                    <p style="font-size: 1.5rem;">Lord Shiva : I bless you with peace,happiness and prospority,you will climb higher stairs in life,you will achieve whatever you want.longlife and healthyheart to your family.</p>
+                    <button class="shiva-btn" onclick="shivaNext(2)">you can double the blessings click to double it</button>
+                </div>
+                <div id="step3" class="hidden">
+                    <p style="font-size: 1.5rem;">Lord Shiva :tame blessings ku double karisaricho, au jane tama pai pray karuchi</p>
+                    <button class="shiva-btn" onclick="shivaNext(3)">who</button>
+                </div>
+                <div id="step4" class="hidden">
+                    <p style="font-size: 1.5rem;">lord Shiva : tama friend Rohan</p>
+                    <div style="display:flex; justify-content:center;">
+                        <button class="shiva-btn" onclick="shivaNext(4)">i don't care 🥱</button>
+                        <button class="shiva-btn" onclick="shivaNext(4)">really 😯</button>
+                    </div>
+                </div>
+                <div id="step5" class="hidden">
+                    <p style="line-height: 1.8; text-align: justify; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px;">
+                        lord Shiva: tame "vasudhaiva kutumbakam" upre Biswas kara. Kintu Rohan saha ete rude kahiki hela ! Se sabu bele nija bhul mani sorry kahidie . tamku bhujheiba chakkar re nija self respect katha bi chinta kare nai, sabu bele bhala re Katha hue, kebe tama upre ragi ni . Tamaku kete respect kare, kete care kare , kebe kichi kharap kahini .kintu tame taku bahut ignore kala last time "tame" ru "tu" kariki gali bi delo sabu adu block karidelo . Taku gote villain heba pai sabu Adhikar deidelo , kintu se tathabi tama upre ragilani , tama saha sabu relation thik kariki phuni friendship karibaku asithila . Kintu tame kn kala, seta kn thik kala ? Se tamaku kichi kahibaku chanhuchi next page re. <a class="next-link" onclick="goToPage(3)">next</a>
+                    </p>
+                </div>
+            </div>
+            <div class="tagline">omm nahmo shivay</div>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="gate-scene" id="gate2">
+            <div class="door door-left">
+                <div class="diamond" style="top:10%; left:10%;"></div>
+                <h1 style="color:rgba(0,0,0,0.1); transform:rotate(-90deg); font-family:'Cinzel';">HIDDEN</h1>
+            </div>
+            <div class="door door-right">
+                <div class="diamond" style="top:10%; right:10%;"></div>
+                <h1 style="color:rgba(0,0,0,0.1); transform:rotate(90deg); font-family:'Cinzel';">MESSAGE</h1>
+            </div>
+            <div class="poster-container">
+                <h2 style="font-family:'Cinzel'; color:black">HIDDEN MESSAGE INSIDE</h2>
+                <div class="poster">
+                    <p>Priti mora sabu feelings ei gate arapate achi.username re mo name au password hints:"date of last cutoff".</p>
+                </div>
+                <button class="gate-btn" style="background:var(--royal-blue)" onclick="checkAuth2()">CLICK TO OPEN THE GATE</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page4" class="page bg-page" style="background: url('rohan.jpg');">
+    <div class="transparent-overlay" style="overflow-y: auto; display: block; padding-top: 50px; padding-bottom: 50px;">
+        <div style="display: flex; justify-content: center; width: 100%;">
+            <div class="glass-card" style="max-height: none; overflow: visible;">
+                
+                
+                
+                
+                <div style="font-size: 1.1rem; line-height: 1.8; text-align: left; color: #fff; padding: 10px;">
+                    <p>Priti, eita mishiki tame 2nd thara mate block kala. Mu ethara emiti kete bada bhul ta karideli ki? GEC re mu hi eka jahaaku tame block karicha, mate kete kharap laguthiba tike bhabila.</p>
+
+                    <p>Tame ta kete bhala, samastanka saha bhalare katha hua, mo saha ete rude kahinki hela? Mu tamaku beshi message ta kare nahi, kau masare thare kare, seta bi kichhi kaama thile. Ei 2 dina kana tike beshi message ajanatare hei gala boli ete ragigala? Ete ignore kala, last re gaali bi kala. Mu ta sabubele mo bhul maniki sorry kahidie. Ethara ta mu kete sorry bi kahili, kintu tame kichhi shunila nahi.</p>
+
+                    <p>Aaji jaen mu kahaku ete sorry kahi nahi ki ete request kari nahi jete tamaku karchhi. Tamaku bi kehi ete sorry kahinathibe ki agaku bi kehi kahibeni, ki mu bi au kahaku kahibini. Mu tamaku kebe kichhi kharap kahini, tamaku kete respect kare.</p>
+
+                    <p>Tame personally dekha heba pain mana karithila kintu sedina mu dekha heba pain paleili ta pain ragicha ki? Mo sedina tama saha dekha hebara plan nathila, mu gote sanga ku wait karithili. Pherila belaku tame mo agare chaluthila, mo mundare kana pasila kejaani mu tamaku daki deli. Mu bi bujhiparilini kana pain dakili, mundare kichhi pasilani bele exam kemiti hela pachari deli.</p>
+
+                    <p>Tame bhabuthiba mu ete kahinki bujheibaku chesta karuchi. Jadi tamara kehi priya jahaku tame bahut bhala pao, jahaku bahut respect kara, jahara bahut care kara, sie tama upare ragithiba au ignore karuthiba tamaku kemiti lagiba? Tame nihati taku maneibaku chesta kariba na nai?</p>
+
+                    <p>Tame mate ete ignore, block kala pare bi, ete ragila pare bi, mu tama upare raguni ki tama pain kichhi kharap bhabana asuni eithu jani paruthiba mu tamaku kete bhala pae. Au ei bhala paiba ta time-pass pain nuha, au lust pain ta jama nuha. Aaji jaen mu kounasi jhia pain serious hei nahi ki kandi nahi, first time tama pain.</p>
+
+                    <p>Mu janichi tamaku love-relationship eguda bhala lage nahi, mate bi bhalalagunathila . 1st year re mate khali gote crush heithiba bhabiki nijaku bujhei deli, kebe katha helini. Kintu pare realise kali je khali crush nuha, satare bhala pauchi tamaku. Ebe bi bhala pauchi.</p>
+
+                    <p style="color: blue; text-align: center; margin-top: 30px;">"Ebe mu ta kichhi kari paribini, sabu tama hatare."</p>
+                </div>
+
+                
+
+            </div>
+        </div>
+    </div>
+</section>
+
+    <script>
+        // Core Navigation Logic
+        function goToPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        // Page 1 Auth
+        function checkAuth1() {
+            let u = prompt("User name is your name (all small with space):");
+            let p = prompt("Password is your DOB (ddmmyyyy):");
+            if(u === "priti punam singh" && p === "15092006") {
+                document.getElementById('gate1').classList.add('gate-open');
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                setTimeout(() => goToPage(2), 2200);
+            } else {
+                alert("Incorrect! Hint: username is 'priti punam singh' and password is your DOB.");
+            }
+        }
+
+        // Page 2 Interaction
+        function shivaNext(current) {
+            document.getElementById('step' + current).classList.add('hidden');
+            document.getElementById('step' + (current + 1)).classList.remove('hidden');
+        }
+
+        // Page 3 Auth
+        function checkAuth2() {
+            let u = prompt("Username (myname all small with space):");
+            let p = prompt("Password (the date of final cutoff ddmmyyyy):");
+            if(u === "rohan kumar rout" && p === "26122025") {
+                document.getElementById('gate2').classList.add('gate-open');
+                confetti({ particleCount: 150, spread: 100 });
+                setTimeout(() => goToPage(4), 2200);
+            } else {
+                alert("Wrong! Hint: myname is 'rohan kumar rout' and date is 'date of final cutoff'.");
+            }
+        }
+    </script>
+</body>
+</html>
